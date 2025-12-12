@@ -15,8 +15,8 @@ class WeatherResponse(BaseModel):
     temperature: float
     weather: str
 
-# Endpoint
-@app.post("/weather", response_model=WeatherResponse)
+# Endpoint, Get weather information instead http post method
+@app.get("/weather", response_model=WeatherResponse)
 def weather_endpoint(request: WeatherRequest):
     data = get_weather(request.city)
     return WeatherResponse(
@@ -24,10 +24,12 @@ def weather_endpoint(request: WeatherRequest):
         weather=data["weather"]
     )
 
+# healthy route for webstie checking 
 @app.get("/")
 def read_root():
-    return {"message": "hello"}
+    return {"message": "website healthy"}
 
+# because uvicorn start at 8000 port, but zeabur port use port 8080 forcely
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8080)
