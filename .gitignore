@@ -1,4 +1,15 @@
+# IDE and cache files
 __pycache__/
 *.pyc
+.idea/
+
+# Environment variables
 .env
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# macOS
 .DS_Store
